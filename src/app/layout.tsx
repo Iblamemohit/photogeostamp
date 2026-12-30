@@ -26,23 +26,28 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Photo Geo Stamp — Free Bulk EXIF GPS Photo Stamper (No Ads)",
+    default: "Photo Geo Stamp — Ad-Free Bulk EXIF Photo Geo Tagging Tool",
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Stamp one or multiple existing photos with each photo's real embedded EXIF GPS coordinates, address, and original timestamp. 100% private, ad-free, and keeps EXIF metadata intact.",
+    "Ad-free photo geo tagging and EXIF GPS stamping tool. Stamp one or multiple existing photos using each photo's real embedded coordinates and original timestamp. Zero uploads, EXIF preserved.",
   keywords: [
     "photo geo stamp",
-    "geo stamp photo online",
-    "add gps stamp to existing photo from exif",
-    "bulk gps photo stamper",
+    "photo geo tagging ad free",
+    "photo exif geo tagging ad free",
+    "photo geo tagging online free",
+    "exif gps photo stamper",
+    "bulk geotag photos online",
+    "gps map camera alternative no ads",
     "geostamped photo for property registration india",
     "e stamp photo latitude longitude",
-    "gps stamp photo no ads",
   ],
   alternates: {
     canonical: SITE_URL,
   },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
   openGraph: {
     type: "website",
     locale: "en_IN",

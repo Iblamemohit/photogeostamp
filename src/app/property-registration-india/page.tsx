@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, ChevronDown } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GeoStamperTool } from "@/components/GeoStamperTool";
 import { JsonLd } from "@/components/JsonLd";
+import { WorkflowLinks } from "@/components/WorkflowLinks";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -48,6 +50,14 @@ export default function PropertyRegistrationIndiaPage() {
       <JsonLd data={jsonLdFaq} />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <Breadcrumbs
+          items={[
+            {
+              label: "Property Registration India",
+              href: "/property-registration-india",
+            },
+          ]}
+        />
         <header className="mb-6 max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
             India Property &amp; e-Stamp Utility
@@ -129,6 +139,8 @@ export default function PropertyRegistrationIndiaPage() {
             ))}
           </div>
         </section>
+
+        <WorkflowLinks currentPath="/property-registration-india" />
       </div>
     </>
   );

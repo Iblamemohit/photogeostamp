@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { WorkflowLinks } from "@/components/WorkflowLinks";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -47,6 +49,14 @@ export default function WhatsappGpsGuidePage() {
       <JsonLd data={jsonLdHowTo} />
 
       <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+        <Breadcrumbs
+          items={[
+            {
+              label: "WhatsApp GPS Guide",
+              href: "/guides/whatsapp-removes-gps-location",
+            },
+          ]}
+        />
         <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
           Quick Guide
         </p>
@@ -157,6 +167,8 @@ export default function WhatsappGpsGuidePage() {
             </Link>
           </div>
         </div>
+
+        <WorkflowLinks currentPath="/guides/whatsapp-removes-gps-location" />
       </article>
     </>
   );

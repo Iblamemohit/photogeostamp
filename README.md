@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Photo Geo Stamp
 
-## Getting Started
+**Free, ad-free, 100% browser-based bulk EXIF GPS photo stamper.**
 
-First, run the development server:
+Live app: **[https://photogeostamp.vercel.app](https://photogeostamp.vercel.app)**
+
+Built for property registration, e-Stamp verification, site inspections, and office documentation — stamp one or multiple existing photos using **each photo's real embedded EXIF GPS coordinates and original capture timestamp** without installing bloated mobile apps or uploading images to any server.
+
+## Features
+
+- **Genuine EXIF GPS per photo:** Reads `GPSLatitude`, `GPSLongitude`, `GPSAltitude`, and `DateTimeOriginal` directly from each photo (never uses your computer's current location).
+- **EXIF preserved on export:** Re-injects GPS coordinates, original timestamp, and `Orientation = 1` back into stamped JPEGs via `piexifjs` so both the visible overlay and hidden metadata stay intact.
+- **Bulk stamping + ZIP export:** Select 1 or 20+ photos at once and download individually or as a single ZIP archive.
+- **Under 500 KB portal mode:** Automatically optimizes file size for Indian government, e-Stamp, and Sub-Registrar upload limits.
+- **3 clean stamp styles:** Official Dark, Clean White (best for printing/PDFs), and Simple Bar — with Decimal or DMS coordinates.
+- **Real map thumbnails:** Uses OpenStreetMap raster tiles (with Esri World Street Map fallback) and cached Nominatim reverse geocoding.
+- **Zero ads, zero uploads:** All image processing runs locally inside your browser using HTML5 Canvas. Supports JPG, PNG, WebP, and iPhone HEIC.
+
+## Tech Stack
+
+- Next.js (App Router, static prerendering) + Strict TypeScript + Tailwind CSS
+- `exifr` (EXIF parser), `piexifjs` (EXIF writer), `jszip`, `heic2any` (lazy-loaded)
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build and type-check:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit && npm run lint && npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Optional Environment Variables
 
-## Learn More
+- `NEXT_PUBLIC_SITE_URL` — defaults to `https://photogeostamp.vercel.app`
+- `NEXT_PUBLIC_GSC_VERIFICATION` — Google Search Console meta tag token
 
-To learn more about Next.js, take a look at the following resources:
+## Feedback
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open an issue or email [mohit.singh.iitdelhi@gmail.com](mailto:mohit.singh.iitdelhi@gmail.com).

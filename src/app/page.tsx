@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check, ChevronDown, Minus } from "lucide-react";
 import { GeoStamperTool } from "@/components/GeoStamperTool";
 import { JsonLd } from "@/components/JsonLd";
+import { WorkflowLinks } from "@/components/WorkflowLinks";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -282,6 +283,8 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        <WorkflowLinks currentPath="/" />
       </div>
     </>
   );

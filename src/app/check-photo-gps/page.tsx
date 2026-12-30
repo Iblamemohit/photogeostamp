@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExifCheckerTool } from "@/components/ExifCheckerTool";
 import { JsonLd } from "@/components/JsonLd";
+import { WorkflowLinks } from "@/components/WorkflowLinks";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -56,6 +58,9 @@ export default function CheckPhotoGpsPage() {
       <JsonLd data={jsonLdFaq} />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <Breadcrumbs
+          items={[{ label: "Check Photo GPS", href: "/check-photo-gps" }]}
+        />
         <header className="mb-6 max-w-3xl">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Check Photo GPS Location (EXIF Viewer)
@@ -99,6 +104,8 @@ export default function CheckPhotoGpsPage() {
             .
           </p>
         </section>
+
+        <WorkflowLinks currentPath="/check-photo-gps" />
       </div>
     </>
   );

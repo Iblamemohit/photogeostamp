@@ -9,6 +9,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "/", changeFrequency: "weekly", priority: 1.0 },
     {
+      path: "/ad-free-photo-geotagging",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      path: "/exif-photo-geotagging",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      path: "/bulk-geotag-photos-online",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      path: "/gps-map-camera-alternative",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       path: "/property-registration-india",
       changeFrequency: "monthly",
       priority: 0.9,
