@@ -55,9 +55,9 @@ export default function PrivacyPage() {
               look up the street address.
             </li>
             <li>
-              <strong>Show Mini-Map:</strong> Downloads public map tile PNGs
-              from CartoDB / OpenStreetMap to draw the square map thumbnail on
-              the stamp card.
+              <strong>Show Mini-Map:</strong> Downloads public map tile images
+              from OpenStreetMap (with Esri World Street Map fallback) to draw
+              the square map thumbnail on the stamp card.
             </li>
           </ul>
           <p className="mt-3">

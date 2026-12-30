@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, ChevronDown, Minus, ShieldCheck } from "lucide-react";
+import { Check, ChevronDown, Minus } from "lucide-react";
 import { GeoStamperTool } from "@/components/GeoStamperTool";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/siteConfig";
@@ -117,10 +117,6 @@ export default function HomePage() {
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         {/* Compact Above-the-Fold Hero */}
         <header className="mb-6 max-w-3xl">
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            Ad-Free · 100% Private · Zero Uploads
-          </div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Photo Geo Stamp — Stamp Photos with Their Real EXIF GPS
           </h1>

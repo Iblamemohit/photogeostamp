@@ -71,12 +71,21 @@ async function fetchTile(
     return tileCache.get(key) ?? null;
   }
 
-  const url = `https://a.basemaps.cartocdn.com/rastertiles/voyager/${z}/${wrappedX}/${y}.png`;
-  const img = await loadCorsImage(url, TIMEOUT_MS);
-  if (img) {
-    tileCache.set(key, img);
+  // Primary: OpenStreetMap standard tiles (great Indian road/landmark detail).
+  // Fallback: Esri World_Street_Map (note {z}/{y}/{x} order, CORS-enabled, no key).
+  const candidateUrls = [
+    `https://tile.openstreetmap.org/${z}/${wrappedX}/${y}.png`,
+    `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${wrappedX}`,
+  ];
+
+  for (const url of candidateUrls) {
+    const img = await loadCorsImage(url, TIMEOUT_MS);
+    if (img) {
+      tileCache.set(key, img);
+      return img;
+    }
   }
-  return img;
+  return null;
 }
 
 export async function renderMapThumbnail(
